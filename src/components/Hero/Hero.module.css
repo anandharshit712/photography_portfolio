@@ -1,0 +1,182 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ---- Parallax image layer ---- */
+.bgLayer {
+  position: absolute;
+  inset: -4%; /* breathing room so 1.08 scale never shows edges */
+  will-change: transform;
+}
+
+.bgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.05) brightness(0.78);
+}
+
+/* ---- Gradient scrim ---- */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.35) 0%,
+    transparent 40%,
+    var(--bg) 100%
+  );
+}
+
+/* ---- Text content ---- */
+.content {
+  position: absolute;
+  left: var(--space-6);
+  bottom: var(--space-16);
+  right: var(--space-6);
+  z-index: 2;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-6);
+  animation: rise 700ms 100ms both ease-out;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.75rem, 13vw, var(--text-6xl));
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-8);
+}
+
+.nameLine {
+  display: block;
+  animation: rise 700ms both ease-out;
+}
+.nameLine:nth-child(1) {
+  animation-delay: 180ms;
+}
+
+/* Intentional editorial misalignment: second line shifted -20px */
+.nameLineOffset {
+  transform: translateX(-20px);
+  color: var(--text-primary);
+  animation-delay: 300ms;
+}
+/* acid-lime underscore accent on the offset line */
+.nameLineOffset::first-letter {
+  color: var(--accent);
+}
+
+/* ---- CTA pill ---- */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-6);
+  transition: background 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  animation: rise 700ms 420ms both ease-out;
+}
+.cta:hover,
+.cta:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 28px var(--glow);
+}
+
+/* ---- Scroll hint ---- */
+.scrollHint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  z-index: 2;
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.scrollHintGone {
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+}
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+.scrollText {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---- Keyframes ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* keep the offset line's -20px while it rises */
+.nameLineOffset {
+  animation-name: riseOffset;
+}
+@keyframes riseOffset {
+  from {
+    opacity: 0;
+    transform: translate(-20px, 24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-20px, 0);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---- Tablet+ : anchor text lower-left, larger ---- */
+@media (min-width: 768px) {
+  .content {
+    left: var(--space-16);
+    bottom: var(--space-24);
+    right: auto;
+    max-width: 70vw;
+  }
+}
